@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=64", "setuptools-scm>=8"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jfclaix"
+version = "0.1.0"
+description = "Custom jobflow-remote flows, jobs, and utilities for HPC DFT calculations"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = [
+    "jobflow>=0.2.1",
+    "jobflow-remote>=0.1.8",
+    "atomate2>=0.0.22",
+    "pymatgen>=2025.3.3",
+    "qtoolkit>=0.1.7",
+    "custodian>=2025.12.14",
+    "emmet-core>=0.85.1",
+    "maggma>=0.72.0",
+    "monty>=2025.3.3",
+    "mendeleev>=1.1.0",
+    "pandas>=2.0",
+    "numpy>=2.0",
+    "pymongo>=4.10",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov",
+    "ruff",
+]
+analysis = [
+    "matplotlib>=3.10",
+    "plotly>=6.0",
+    "lobsterpy>=0.5.8",
+    "scipy>=1.15",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+
+[tool.ruff]
+line-length = 100
+

@@ -1,0 +1,29 @@
+#!/usr/bin/env python
+"""Check status of submitted workflows.
+
+Usage:
+    python scripts/check_status.py
+    python scripts/check_status.py --state FAILED
+    python scripts/check_status.py --state RUNNING --limit 50
+"""
+
+import subprocess
+import argparse
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Check jobflow-remote flow status")
+    parser.add_argument("--state", default=None, help="Filter: RUNNING, COMPLETED, FAILED")
+    parser.add_argument("--limit", type=int, default=20, help="Number of flows to show")
+    args = parser.parse_args()
+
+    cmd = f"jf flow list --limit {args.limit}"
+    if args.state:
+        cmd += f" --state {args.state}"
+
+    print(f"Running: {cmd}\n")
+    subprocess.run(cmd, shell=True)
+
+
+if __name__ == "__main__":
+    main()

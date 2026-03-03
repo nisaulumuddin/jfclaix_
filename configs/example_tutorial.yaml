@@ -1,0 +1,45 @@
+name: example_tutorial
+workers:
+  example_worker:
+    type: local
+    scheduler_type: slurm
+    work_dir: /hpcwork/p0020330/hpcwork_atomate2_runs_2
+    pre_run: |
+      export MAMBA_EXE=/rwthfs/rz/cluster/home/wz300646/.local/bin/micromamba
+      export MAMBA_ROOT_PREFIX=/rwthfs/rz/cluster/home/wz300646/micromamba
+      export PYTHONPATH="/hpcwork/wz300646/Scripts/atomate2_jobs:$PYTHONPATH"
+      eval "$($MAMBA_EXE shell hook --shell bash --root-prefix $MAMBA_ROOT_PREFIX)"
+      micromamba activate atomate2_ov
+    max_jobs: 200
+    timeout_execute: 120
+    resources: {}
+runner:
+  delay_checkout: 30
+  delay_check_run_status: 60
+queue:
+  store:
+    type: MongoStore
+    host: login23-1.hpc.itc.rwth-aachen.de
+    database: Materials01
+    collection_name: jobs
+exec_config:
+  vasp_5.4.4_cecam:
+    modules:
+    - intel-compilers/2024.2.0
+    - impi/2021.13.0
+    - VASP/5.4.4pl2
+    export: {}
+jobstore:
+  docs_store:
+    type: MongoStore
+    database: Materials01
+    host: login23-1.hpc.itc.rwth-aachen.de
+    port: 27017
+    collection_name: outputs
+  additional_stores:
+    data:
+      type: GridFSStore
+      database: Materials01
+      host: login23-1.hpc.itc.rwth-aachen.de
+      port: 27017
+      collection_name: outputs_blobs
